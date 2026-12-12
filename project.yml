@@ -1,0 +1,41 @@
+name: michifude
+options:
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  MichifudeCore:
+    path: .
+targets:
+  michifude:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - package: MichifudeCore
+    settings:
+      base:
+        # 公開・実機インストール前に自分のものへ変更する
+        PRODUCT_BUNDLE_IDENTIFIER: dev.tome.michifude
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        DEVELOPMENT_TEAM: "593Z7J4T72"
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: michifude
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # 画面ロック中も位置を記録する(仕様 §5)
+        UIBackgroundModes:
+          - location
+        NSLocationWhenInUseUsageDescription: 走行・移動のルートを記録するために現在地を使います。
+        NSLocationAlwaysAndWhenInUseUsageDescription: 画面を消したり他のアプリを使っている間も、走行・移動のルートを記録するために現在地を使います。記録データは端末内にのみ保存され、外部には送信されません。
+        NSMotionUsageDescription: 停止の検出や移動手段の判定、歩数・気圧の記録のために、モーションデータを使います。記録データは端末内にのみ保存されます。
+    scheme:
+      testTargets: []
